@@ -21,7 +21,7 @@ pipeline {
                       -v "$WORKSPACE:/app" \
                       -w /app \
                       python:3.12-slim \
-                      sh -c "pip install --no-cache-dir -r requirements.txt && pytest -q"
+                      sh -c "pip install --no-cache-dir -r requirements.txt && PYTHONPATH=/app python -m pytest -q"
                 '''
             }
         }
